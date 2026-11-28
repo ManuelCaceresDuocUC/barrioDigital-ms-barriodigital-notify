@@ -29,7 +29,7 @@ class CertificateListenerTest {
 
     @Test
     void procesaElCertificadoYConfirmaElMensaje() throws Exception {
-        var event = new CertificateEvent("11111111-1", "RESIDENCIA", null);
+        var event = new CertificateEvent("ana@correo.cl", "Ana", 15L, "INGRESO", "comprobante-ingreso-15.pdf", "AQID");
         var envelope = new EventEnvelope<>("CERTIFICATE_REQUEST", "e-1", "2026-10-20T20:00:00Z", "t-1", "15", event);
 
         listener.onMessage(envelope, channel, 7L, QUEUE);
