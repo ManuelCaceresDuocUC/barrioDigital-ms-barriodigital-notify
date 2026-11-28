@@ -14,7 +14,7 @@ class NotificationServicesTest {
 
     private final EmailService emailService = new EmailService(mock(JavaMailSender.class), false, "");
     private final CrewTicketService crewTicketService = new CrewTicketService();
-    private final CertificateService certificateService = new CertificateService();
+    private final CertificateService certificateService = new CertificateService(mock(JavaMailSender.class), false, "");
 
     @Test
     void correoValidoSeProcesaSinError() {
@@ -35,8 +35,8 @@ class NotificationServicesTest {
     }
 
     @Test
-    void certificadoSinRutLanzaExcepcion() {
-        var event = new CertificateEvent("", "RESIDENCIA", "http://docs/cert.pdf");
+    void certificadoSinDestinatarioLanzaExcepcion() {
+        var event = new CertificateEvent("", "Ana", 15L, "INGRESO", "comprobante-ingreso-15.pdf", "AQID");
         assertThatThrownBy(() -> certificateService.dispatch(event)).isInstanceOf(IllegalArgumentException.class);
     }
 
@@ -44,7 +44,8 @@ class NotificationServicesTest {
     void ticketYCertificadoValidosSeProcesanSinError() {
         assertThatCode(() -> crewTicketService.assign(new CrewTicketEvent("T-1", "ALUMBRADO", "Plaza", "ALTA")))
                 .doesNotThrowAnyException();
-        assertThatCode(() -> certificateService.dispatch(new CertificateEvent("11111111-1", "RESIDENCIA", "u")))
+        assertThatCode(() -> certificateService.dispatch(
+                new CertificateEvent("ana@correo.cl", "Ana", 15L, "INGRESO", "comprobante-ingreso-15.pdf", "AQID")))
                 .doesNotThrowAnyException();
     }
 }
