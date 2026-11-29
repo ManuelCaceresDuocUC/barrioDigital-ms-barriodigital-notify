@@ -29,7 +29,7 @@ class CrewTicketListenerTest {
 
     @Test
     void procesaElTicketYConfirmaElMensaje() throws Exception {
-        var event = new CrewTicketEvent("15", "ALUMBRADO", "Plaza Central", "NORMAL");
+        var event = new CrewTicketEvent("15", "ALUMBRADO", "Plaza Central", "NORMAL", "Cuadrilla Norte", "Juan", "c@municipio.cl", "ABCD12", null, null, java.util.List.of());
         var envelope = new EventEnvelope<>("CREW_TICKET", "e-1", "2026-10-20T20:00:00Z", "t-1", "15", event);
 
         listener.onMessage(envelope, channel, 7L, QUEUE);
