@@ -13,7 +13,7 @@ import cl.barriodigital.notify.dto.EmailNotificationEvent;
 class NotificationServicesTest {
 
     private final EmailService emailService = new EmailService(mock(JavaMailSender.class), false, "");
-    private final CrewTicketService crewTicketService = new CrewTicketService();
+    private final CrewTicketService crewTicketService = new CrewTicketService(mock(JavaMailSender.class), false, "");
     private final CertificateService certificateService = new CertificateService(mock(JavaMailSender.class), false, "");
 
     @Test
@@ -30,7 +30,7 @@ class NotificationServicesTest {
 
     @Test
     void ticketSinIdentificadorLanzaExcepcion() {
-        var event = new CrewTicketEvent(null, "ALUMBRADO", "Plaza", "ALTA");
+        var event = new CrewTicketEvent(null, "ALUMBRADO", "Plaza", "ALTA", null, null, "c@municipio.cl", null, null, null, java.util.List.of());
         assertThatThrownBy(() -> crewTicketService.assign(event)).isInstanceOf(IllegalArgumentException.class);
     }
 
@@ -42,7 +42,7 @@ class NotificationServicesTest {
 
     @Test
     void ticketYCertificadoValidosSeProcesanSinError() {
-        assertThatCode(() -> crewTicketService.assign(new CrewTicketEvent("T-1", "ALUMBRADO", "Plaza", "ALTA")))
+        assertThatCode(() -> crewTicketService.assign(new CrewTicketEvent("T-1", "ALUMBRADO", "Plaza", "ALTA", "Cuadrilla Norte", "Juan", "cuadrilla@municipio.cl", "ABCD12", null, null, java.util.List.of())))
                 .doesNotThrowAnyException();
         assertThatCode(() -> certificateService.dispatch(
                 new CertificateEvent("ana@correo.cl", "Ana", 15L, "INGRESO", "comprobante-ingreso-15.pdf", "AQID")))
